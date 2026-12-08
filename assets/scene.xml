@@ -1,0 +1,260 @@
+<mujoco model="nexarm_peg_insertion">
+  <compiler angle="radian" meshdir="meshes" autolimits="true" balanceinertia="true"/>
+  <option timestep="0.002" integrator="implicitfast" cone="elliptic" impratio="10"
+          noslip_iterations="5" gravity="0 0 -9.81" iterations="80"/>
+  <size njmax="800" nconmax="400"/>
+
+  <visual>
+    <global offwidth="1280" offheight="960" fovy="42"/>
+    <quality shadowsize="4096" offsamples="8"/>
+    <map znear="0.004" zfar="6" haze="0.08" shadowclip="0.65"/>
+    <headlight ambient="0.34 0.35 0.38" diffuse="0.44 0.44 0.46"
+               specular="0.14 0.14 0.14"/>
+  </visual>
+
+  <asset>
+    <mesh name="base_link" file="base_link.STL"/>
+    <mesh name="camera_link" file="camera_link.STL"/>
+    <mesh name="gripper_base_link" file="gripper_base_link.STL"/>
+    <mesh name="gripper_link" file="gripper_link.STL"/>
+    <mesh name="left_jaw_link" file="left_jaw_link.STL"/>
+    <mesh name="link1" file="link1.STL"/>
+    <mesh name="link2" file="link2.STL"/>
+    <mesh name="link3" file="link3.STL"/>
+    <mesh name="link4" file="link4.STL"/>
+    <mesh name="link5" file="link5.STL"/>
+    <mesh name="right_jaw_link" file="right_jaw_link.STL"/>
+    <mesh name="tube_bore" file="tube_bore.STL"/>
+    <mesh name="tube_vis" file="tube.STL"/>
+
+    <material name="arm_white"   rgba="0.90 0.91 0.94 1" metallic="0.08" roughness="0.42" specular="0.35"/>
+    <material name="arm_gray"    rgba="0.34 0.36 0.40 1" metallic="0.32" roughness="0.44" specular="0.42"/>
+    <material name="arm_dark"    rgba="0.14 0.15 0.18 1" metallic="0.48" roughness="0.42" specular="0.48"/>
+    <material name="arm_accent"  rgba="0.06 0.44 0.78 1" metallic="0.28" roughness="0.35" specular="0.55"/>
+    <material name="peg_mat"     rgba="0.93 0.43 0.10 1" metallic="0.22" roughness="0.36" specular="0.55"/>
+    <material name="peg_tip_mat" rgba="0.72 0.24 0.05 1" metallic="0.25" roughness="0.40" specular="0.45"/>
+    <material name="tube_mat"    rgba="0.68 0.72 0.77 1" metallic="0.72" roughness="0.26" specular="0.72"/>
+    <material name="bore_mat"    rgba="0.12 0.13 0.16 1" metallic="0.18" roughness="0.75" specular="0.15"/>
+    <material name="base_mat"    rgba="0.16 0.18 0.21 1" metallic="0.30" roughness="0.50" specular="0.35"/>
+
+    <texture name="skybox" type="skybox" builtin="gradient"
+             rgb1="0.82 0.87 0.93" rgb2="0.22 0.26 0.32" width="512" height="512"/>
+    <texture name="table_tex" type="2d" builtin="checker"
+             rgb1="0.38 0.43 0.49" rgb2="0.35 0.40 0.46" width="512" height="512"/>
+    <material name="table_mat" texture="table_tex" texrepeat="16 12"
+              metallic="0.04" roughness="0.78" specular="0.12"/>
+    <material name="table_edge" rgba="0.24 0.27 0.31 1" metallic="0.20" roughness="0.55"/>
+    <material name="table_leg"  rgba="0.22 0.24 0.28 1" metallic="0.35" roughness="0.50"/>
+    <texture name="floor_tex" type="2d" builtin="checker"
+             rgb1="0.30 0.32 0.35" rgb2="0.35 0.37 0.40" width="512" height="512"/>
+    <material name="floor_mat" texture="floor_tex" texrepeat="24 24"/>
+  </asset>
+
+  <default>
+    <geom contype="0" conaffinity="0"/>
+    <default class="nexarm">
+      <joint type="hinge" damping="0.6" armature="0.02" frictionloss="0.02" limited="true"/>
+      <geom contype="2" conaffinity="1" friction="0.8 0.02 0.001"/>
+      <position kp="120" kv="4" forcerange="-8 8"/>
+    </default>
+    <default class="jaw_joint">
+      <joint type="slide" damping="2.5" armature="0.25" frictionloss="0.01" limited="true"/>
+    </default>
+    <default class="coll">
+      <geom type="box" group="3" contype="2" conaffinity="1" rgba="0.9 0.2 0.2 0.30"
+            friction="0.8 0.02 0.001" solref="0.010 1"/>
+    </default>
+    <default class="jaw_pad">
+      <!-- High-friction 6-D contact pads (slide + torsion + roll) for zero-slip pure-physics grasp -->
+      <geom type="box" group="3" contype="8" conaffinity="5" rgba="0.15 0.90 0.35 0.35"
+            condim="6" priority="2" friction="1.8 0.05 0.01"
+            solref="0.008 1" solimp="0.95 0.99 0.001"/>
+    </default>
+    <default class="scene_obj">
+      <geom contype="1" conaffinity="14" condim="4" friction="0.7 0.01 0.001"
+            solref="0.008 1" solimp="0.92 0.98 0.001"/>
+    </default>
+    <default class="tube_coll">
+      <geom type="box" group="3" contype="1" conaffinity="14" rgba="0.15 0.65 0.95 0.30"
+            condim="4" friction="0.45 0.005 0.001" solref="0.008 1" solimp="0.92 0.98 0.001"/>
+    </default>
+  </default>
+
+  <actuator>
+    <position name="act_joint1" joint="joint1" kp="140" kv="6.0" forcerange="-8.0 8.0" ctrlrange="-2.09 2.09"/>
+    <position name="act_joint2" joint="joint2" kp="160" kv="7.0" forcerange="-8.0 8.0" ctrlrange="-2.09 2.09"/>
+    <position name="act_joint3" joint="joint3" kp="140" kv="6.0" forcerange="-8.0 8.0" ctrlrange="-2.09 2.09"/>
+    <position name="act_joint4" joint="joint4" kp="100" kv="4.0" forcerange="-8.0 8.0" ctrlrange="-2.09 2.09"/>
+    <position name="act_joint5" joint="joint5" kp="30" kv="1.2" forcerange="-4.0 4.0" ctrlrange="-2.09 2.09"/>
+    <position name="act_gripper_base_joint" joint="gripper_base_joint" kp="10" kv="0.5" forcerange="-2.0 2.0" ctrlrange="-1.57 1.57"/>
+    <position name="act_right_jaw_joint" joint="right_jaw_joint" kp="500" kv="16.0" forcerange="-22.0 22.0" ctrlrange="-0.03 0.03"/>
+    <position name="act_left_jaw_joint" joint="left_jaw_joint" kp="500" kv="16.0" forcerange="-22.0 22.0" ctrlrange="-0.03 0.03"/>
+  </actuator>
+
+  <worldbody>
+    <light name="key" pos="0.75 -0.55 1.30" dir="-0.45 0.35 -0.82" directional="true"
+           diffuse="0.82 0.81 0.79" specular="0.35 0.35 0.35" castshadow="true"/>
+    <light name="fill" pos="-0.60 0.50 0.85" dir="0.60 -0.40 -0.70" directional="false"
+           diffuse="0.28 0.30 0.36" specular="0.10 0.10 0.12" castshadow="false"/>
+    <light name="rim" pos="0.10 0.90 0.90" dir="0.00 -0.60 -0.80" directional="false"
+           diffuse="0.22 0.24 0.28" specular="0.15 0.15 0.18" castshadow="false"/>
+
+    <!-- Ground and engineering workbench (table top surface at z = 0.000) -->
+    <geom name="floor" class="scene_obj" type="plane" size="3 3 0.1" pos="0 0 -0.74"
+          material="floor_mat" group="0"/>
+    <geom name="table_top" class="scene_obj" type="box" size="0.80 0.60 0.02"
+          pos="0.15 0 -0.02" material="table_mat" group="0"/>
+    <geom name="table_frame" type="box" size="0.805 0.605 0.014"
+          pos="0.15 0 -0.026" material="table_edge" contype="0" conaffinity="0" group="0"/>
+    <geom name="leg1" class="scene_obj" type="box" size="0.022 0.022 0.35" pos="-0.60 -0.55 -0.39" material="table_leg" group="0"/>
+    <geom name="leg2" class="scene_obj" type="box" size="0.022 0.022 0.35" pos="0.90 -0.55 -0.39" material="table_leg" group="0"/>
+    <geom name="leg3" class="scene_obj" type="box" size="0.022 0.022 0.35" pos="-0.60 0.55 -0.39" material="table_leg" group="0"/>
+    <geom name="leg4" class="scene_obj" type="box" size="0.022 0.022 0.35" pos="0.90 0.55 -0.39" material="table_leg" group="0"/>
+
+    <!-- Fixed 80 x 80 x 8 mm base plate resting flush on table top (z = 0.000..0.008) -->
+    <body name="tube_base" pos="0.25 0.065 0">
+      <geom name="tube_base_geom" class="scene_obj" type="box"
+            size="0.04 0.04 0.004" pos="0 0 0.004"
+            material="base_mat" group="0"/>
+    </body>
+
+    <!-- Hollow cylinder (ID 34 mm, OD 46 mm, H 70 mm) resting flush on base (z = 0.008..0.078) -->
+    <body name="tube" pos="0.25 0.065 0.008">
+      <geom name="tube_shell" type="mesh" mesh="tube_vis" material="tube_mat"
+            contype="0" conaffinity="0" group="0"/>
+      <geom name="tube_bore" type="mesh" mesh="tube_bore" material="bore_mat"
+            contype="0" conaffinity="0" group="0"/>
+      <geom name="tube_wall_00" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 0" pos="0.02 0 0.035"/>
+      <geom name="tube_wall_01" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 0.174533" pos="0.0196962 0.00347296 0.035"/>
+      <geom name="tube_wall_02" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 0.349066" pos="0.0187939 0.0068404 0.035"/>
+      <geom name="tube_wall_03" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 0.523599" pos="0.0173205 0.01 0.035"/>
+      <geom name="tube_wall_04" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 0.698132" pos="0.0153209 0.0128558 0.035"/>
+      <geom name="tube_wall_05" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 0.872665" pos="0.0128558 0.0153209 0.035"/>
+      <geom name="tube_wall_06" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 1.0472" pos="0.01 0.0173205 0.035"/>
+      <geom name="tube_wall_07" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 1.22173" pos="0.0068404 0.0187939 0.035"/>
+      <geom name="tube_wall_08" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 1.39626" pos="0.00347296 0.0196962 0.035"/>
+      <geom name="tube_wall_09" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 1.5708" pos="1.22465e-18 0.02 0.035"/>
+      <geom name="tube_wall_10" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 1.74533" pos="-0.00347296 0.0196962 0.035"/>
+      <geom name="tube_wall_11" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 1.91986" pos="-0.0068404 0.0187939 0.035"/>
+      <geom name="tube_wall_12" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 2.0944" pos="-0.01 0.0173205 0.035"/>
+      <geom name="tube_wall_13" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 2.26893" pos="-0.0128558 0.0153209 0.035"/>
+      <geom name="tube_wall_14" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 2.44346" pos="-0.0153209 0.0128558 0.035"/>
+      <geom name="tube_wall_15" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 2.61799" pos="-0.0173205 0.01 0.035"/>
+      <geom name="tube_wall_16" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 2.79253" pos="-0.0187939 0.0068404 0.035"/>
+      <geom name="tube_wall_17" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 2.96706" pos="-0.0196962 0.00347296 0.035"/>
+      <geom name="tube_wall_18" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 3.14159" pos="-0.02 2.44929e-18 0.035"/>
+      <geom name="tube_wall_19" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 3.31613" pos="-0.0196962 -0.00347296 0.035"/>
+      <geom name="tube_wall_20" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 3.49066" pos="-0.0187939 -0.0068404 0.035"/>
+      <geom name="tube_wall_21" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 3.66519" pos="-0.0173205 -0.01 0.035"/>
+      <geom name="tube_wall_22" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 3.83972" pos="-0.0153209 -0.0128558 0.035"/>
+      <geom name="tube_wall_23" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 4.01426" pos="-0.0128558 -0.0153209 0.035"/>
+      <geom name="tube_wall_24" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 4.18879" pos="-0.01 -0.0173205 0.035"/>
+      <geom name="tube_wall_25" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 4.36332" pos="-0.0068404 -0.0187939 0.035"/>
+      <geom name="tube_wall_26" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 4.53786" pos="-0.00347296 -0.0196962 0.035"/>
+      <geom name="tube_wall_27" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 4.71239" pos="-3.67394e-18 -0.02 0.035"/>
+      <geom name="tube_wall_28" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 4.88692" pos="0.00347296 -0.0196962 0.035"/>
+      <geom name="tube_wall_29" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 5.06145" pos="0.0068404 -0.0187939 0.035"/>
+      <geom name="tube_wall_30" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 5.23599" pos="0.01 -0.0173205 0.035"/>
+      <geom name="tube_wall_31" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 5.41052" pos="0.0128558 -0.0153209 0.035"/>
+      <geom name="tube_wall_32" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 5.58505" pos="0.0153209 -0.0128558 0.035"/>
+      <geom name="tube_wall_33" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 5.75959" pos="0.0173205 -0.01 0.035"/>
+      <geom name="tube_wall_34" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 5.93412" pos="0.0187939 -0.0068404 0.035"/>
+      <geom name="tube_wall_35" class="tube_coll" size="0.003 0.00185476 0.035" euler="0 0 6.10865" pos="0.0196962 -0.00347296 0.035"/>
+      <site name="hole_mouth" pos="0 0 0.07" size="0.002" rgba="0.1 0.9 0.2 0.0"/>
+    </body>
+
+    <body name="base_link" pos="0 0 0">
+      <inertial pos="0.0038665 2.0154e-06 0.026241" mass="0.11262" fullinertia="0.00011436 9.1966e-05 0.00017896 -2.127e-09 2.2436e-06 3.0965e-09"/>
+      <geom type="mesh" mesh="base_link" material="arm_white" group="0"/>
+      <geom class="coll" type="cylinder" size="0.0557 0.0345" pos="0 0 0.0345"/>
+      <body name="link1" pos="0.00042383 0 0.071003">
+        <joint name="joint1" type="hinge" class="nexarm" axis="0 0 -1" range="-2.09 2.09"/>
+        <inertial pos="5.67162e-05 -1.86344e-05 0.00418728" mass="0.0920484" fullinertia="4.05599543e-05 3.90268861e-05 6.8031512e-05 1.65185189e-09 2.44704004e-08 1.63055586e-08"/>
+        <geom type="mesh" mesh="link1" material="arm_white" group="0"/>
+        <geom class="coll" type="cylinder" size="0.0475 0.0365" pos="-0.0004 0 0.013"/>
+        <body name="link2" pos="-0.00041844 0.03728 0.039446">
+          <joint name="joint2" type="hinge" class="nexarm" axis="0 1 0" range="-2.09 2.09"/>
+          <inertial pos="0.0010467 -0.0373061 0.11794" mass="0.0590642" fullinertia="0.00012636519 0.000122571 1.13949066e-05 -2.0485292e-11 6.46183559e-07 -2.23011605e-12"/>
+          <geom type="mesh" mesh="link2" material="arm_white" group="0"/>
+          <geom class="coll" type="capsule" size="0.021" fromto="0.012 -0.0373 0.005 0.012 -0.0373 0.225"/>
+          <body name="link3" pos="0.0348 -0.01893 0.22535">
+            <joint name="joint3" type="hinge" class="nexarm" axis="0 1 0" range="-2.09 2.09"/>
+            <inertial pos="0.0137516 -0.0196288 -0.0711816" mass="0.062816" fullinertia="1.41867478e-05 1.59862374e-05 5.78320846e-06 5.59159372e-09 1.67378687e-06 1.07176241e-09"/>
+            <geom type="mesh" mesh="link3" material="arm_white" group="0"/>
+            <geom class="coll" type="capsule" size="0.017" fromto="0.014 -0.0183 0.000 0.018 -0.0183 -0.142"/>
+            <body name="link4" pos="0.027316 0 -0.14239">
+              <joint name="joint4" type="hinge" class="nexarm" axis="0 1 0" range="-2.09 2.09"/>
+              <inertial pos="0.024201 -0.018501 -0.004772" mass="0.014717" fullinertia="4.033e-06 3.1677e-06 4.2652e-06 -4.9295e-09 1.8768e-07 -6.8295e-09"/>
+              <geom type="mesh" mesh="link4" material="arm_white" group="0"/>
+              <geom class="coll" type="box" size="0.026 0.020 0.021" pos="0.018 -0.0184 -0.0036"/>
+              <body name="camera_link" pos="0.064555 -0.019407 0.036497">
+                <inertial pos="-0.012569 0.00066394 -0.00080194" mass="0.011861" fullinertia="6.7349e-06 8.4701e-07 6.2448e-06 6.6894e-09 -5.2096e-09 3.4214e-10"/>
+                <geom type="mesh" mesh="camera_link" material="arm_dark" group="0"/>
+                <geom class="coll" type="box" size="0.011 0.038 0.017" pos="-0.011 0.0008 -0.007"/>
+              </body>
+              <body name="link5" pos="0.049832 -0.018351 -0.00031098">
+                <joint name="joint5" type="hinge" class="nexarm" axis="0.99998 0 -0.0060546" range="-2.09 2.09"/>
+                <inertial pos="-0.0019844 -1.03724e-08 1.19814e-05" mass="0.00101781" fullinertia="4.40367356e-08 2.35859027e-08 2.35874458e-08 -6.22255584e-14 -1.2382587e-10 6.53467725e-13"/>
+                <geom type="mesh" mesh="link5" material="arm_gray" group="0"/>
+                <geom class="coll" type="box" size="0.003 0.0095 0.0095" pos="-0.0027 0 0"/>
+                <body name="gripper_link" pos="0.035032 0 -0.00022027">
+                  <inertial pos="-0.0093418 -3.3424e-05 -0.00222342" mass="0.0200925" fullinertia="1.44654483e-05 2.40766161e-06 1.33196687e-05 -4.85748538e-09 3.08608213e-09 -6.91765741e-09"/>
+                  <geom type="mesh" mesh="gripper_link" material="arm_dark" group="0"/>
+                  <geom class="coll" type="box" size="0.023 0.051 0.020" pos="-0.0118 0 -0.0052"/>
+                  <site name="grasp_center" pos="0.031 0 0" size="0.002" rgba="0.1 0.8 1.0 0.0"/>
+                  <camera name="wrist" pos="0.045 -0.095 0.062" quat="0.951094234 0.300128736 0.0219959663 0.0697042111" fovy="60"/>
+                  <body name="gripper_base_link" pos="0.0023084 0 -1.4336e-05">
+                    <joint name="gripper_base_joint" type="hinge" class="nexarm" axis="0.99998 0 -0.0066507" range="-1.57 1.57"/>
+                    <inertial pos="-0.0019703 9.9566e-10 1.3103e-05" mass="0.0010359" fullinertia="4.7289e-08 2.5339e-08 2.534e-08 3.4822e-15 -1.4599e-10 2.281e-15"/>
+                    <geom type="mesh" mesh="gripper_base_link" material="arm_accent" group="0"/>
+                    <geom class="coll" type="box" size="0.003 0.010 0.010" pos="-0.0029 0 0"/>
+                  </body>
+                  <body name="right_jaw_link" pos="0.0081154 -0.038561 -0.013453">
+                    <joint name="right_jaw_joint" type="slide" class="jaw_joint" axis="0 1 0" range="-0.03 0.03"/>
+                    <inertial pos="0.011947 0.0031957 0.012657" mass="0.014194" fullinertia="1.4275e-06 1.5892e-06 1.3101e-06 -8.4648e-08 -1.4624e-08 1.6325e-09"/>
+                    <geom type="mesh" mesh="right_jaw_link" material="arm_gray" group="0"/>
+                    <geom name="right_jaw_pad" class="jaw_pad" type="box" size="0.015 0.005 0.0132" pos="0.0224 0.008161 0.013453"/>
+                  </body>
+                  <body name="left_jaw_link" pos="0.0091166 0.038561 -0.01346">
+                    <joint name="left_jaw_joint" type="slide" class="jaw_joint" axis="0 1 0" range="-0.03 0.03"/>
+                    <inertial pos="0.010954 -0.0031957 0.013987" mass="0.014194" fullinertia="1.4279e-06 1.5892e-06 1.3098e-06 8.4662e-08 1.3039e-08 5.0959e-10"/>
+                    <geom type="mesh" mesh="left_jaw_link" material="arm_gray" group="0"/>
+                    <geom name="left_jaw_pad" class="jaw_pad" type="box" size="0.015 0.005 0.0132" pos="0.0214 -0.008161 0.013460"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+
+    <!-- Horizontally lying 20 mm x 100 mm peg on the workbench (real gravity & 6-D friction!) -->
+    <body name="peg" pos="0.166277 -0.0810987 0.0102" quat="0.68898368 0.159064416 0.68898368 -0.159064416">
+      <freejoint name="peg_free"/>
+      <inertial pos="0 0 0" mass="0.045" diaginertia="3.86e-5 3.86e-5 2.25e-6"/>
+      <geom name="peg_visual" type="cylinder"
+            size="0.01 0.05" material="peg_mat"
+            contype="0" conaffinity="0" group="0"/>
+      <geom name="peg_tip_band" type="cylinder"
+            size="0.01012 0.003" pos="0 0 -0.047"
+            material="peg_tip_mat" contype="0" conaffinity="0" group="0"/>
+      <geom name="peg_coll" type="cylinder"
+            size="0.01 0.05"
+            contype="4" conaffinity="9" group="3" rgba="1 0.5 0.1 0.35"
+            condim="6" priority="1" friction="1.5 0.05 0.015"
+            solref="0.008 1" solimp="0.94 0.99 0.001"/>
+      <site name="peg_tip" pos="0 0 -0.05" size="0.002" rgba="1 0.15 0.15 0.0"/>
+      <site name="peg_top" pos="0 0 0.05" size="0.002" rgba="0.15 1 0.15 0.0"/>
+      <site name="peg_grasp" pos="0 0 0.032" size="0.002" rgba="0.15 0.5 1 0.0"/>
+    </body>
+
+    <camera name="overview" pos="0.68 -0.54 0.46" quat="0.779564213 0.502433821 0.202583822 0.314324177" fovy="42"/>
+    <camera name="closeup"  pos="0.48 -0.32 0.25"  quat="0.789599038 0.515499641 0.181963445 0.278716316"  fovy="44"/>
+    <camera name="top"      pos="0.24 -0.02 0.62"      quat="0.923808473 0.011458434 0.00474623877 0.382653999"      fovy="40"/>
+  </worldbody>
+
+  <keyframe>
+    <key name="home" qpos="0 0.05 -0.6 0.55 0 0 0 0 0.166277 -0.0810987 0.0102 0.688984 0.159064 0.688984 -0.159064" ctrl="0 0.05 -0.6 0.55 0 0 0 0"/>
+  </keyframe>
+</mujoco>

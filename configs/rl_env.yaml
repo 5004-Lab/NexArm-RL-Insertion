@@ -1,0 +1,84 @@
+env:
+  scene: assets/scene.xml
+  seed: 0
+episode:
+  max_steps: 360
+  settle_steps: 800
+randomization:
+  peg_xy_jitter: 0.04
+  peg_yaw: 0.0
+  peg_z_hover: 0.02
+  peg_z_jitter: 0.008
+  tube_xy_jitter: 0.04
+  peg_r:
+  - 0.125
+  - 0.205
+  peg_az:
+  - -1.92
+  - 1.92
+  tube_r:
+  - 0.215
+  - 0.38
+  tube_az:
+  - -1.92
+  - 1.92
+  min_centre_gap: 0.105
+  min_grasp_gap: 0.095
+reward:
+  align_scale: 0.01
+  approach_scale: 0.022
+  depth_scale: 0.05
+  far_threshold: 0.06
+  force_free: 8.0
+  force_max: 40.0
+  height_scale: 0.02
+  tilt_scale: 0.15
+  w_align: 3.0
+  w_approach: 3.0
+  w_depth: 5.0
+  w_far: 0.1
+  w_force: 0.05
+  w_grasp: 3.0
+  w_height: 1.5
+  w_insert: 6.0
+  w_lift: 4.0
+  w_step: 0.02
+  w_success: 25.0
+  w_tilt: 1.0
+  w_unreachable: 0.5
+success:
+  depth_min: 0.03
+  hold_steps: 5
+  require_release: true
+  tilt_tol_deg: 6.0
+  xy_tol: 0.0045
+task:
+  bore_radius: 0.017
+  hole_z: 0.078
+  max_insertion: 0.07
+  peg_radius: 0.01
+workspace:
+  x:
+  - 0.1
+  - 0.36
+  y:
+  - -0.22
+  - 0.22
+  z:
+  - 0.014
+  - 0.24
+polar:
+  action_r: 0.008
+  action_az: 0.055
+  action_z: 0.008
+  az_limit: 2.05
+  r:
+  - 0.11
+  - 0.43
+  z:
+  - 0.014
+  - 0.24
+home:
+  az: 0.0
+  r: 0.22
+  z: 0.165

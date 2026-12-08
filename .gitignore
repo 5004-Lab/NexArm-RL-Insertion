@@ -1,0 +1,63 @@
+# Python caches and local environment
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+MUJOCO_LOG.TXT
+
+# Slides, speaker notes, local handoffs, and draft reports
+*.pptx
+*.ppt
+*.docx
+*.pdf
+docs/slides*.md
+HANDOFF_*.md
+README_RL.md
+report.md
+report_RL.md
+*.bat
+
+# Scratch diagnostic scripts and legacy tabular Q-learning prototype
+tools/_*.py
+/algorithms/
+/train.py
+/evaluate.py
+/demo.py
+/visualize.py
+configs/training.yaml
+configs/rl_env_12mm.yaml
+
+# Regenerable training buffers, rendered videos, and temporary figures
+results/videos/
+results/figures/
+results/rl/*.npz
+results/rl/*.png
+results/rl/*.mp4
+results/rl/*.gif
+results/rl/*_meta.json
+results/rl/eval_ppo.csv
+results/rl/eval_random.csv
+results/rl/eval_rule.csv
+results/rl/eval_rule_240.csv
+results/rl/eval_rule_fixed.csv
+results/rl/bc_ppo_log.csv
+results/rl/wide40_log.csv
+results/rl/bc240_log.csv
+results/rl/summary_rule.json
+results/eval_*.json
+results/eval_*.csv
+results/train_*.*
+
+# Keep only the final verified RL checkpoints (<1 MB total); ignore intermediate snapshots
+checkpoints/*
+!checkpoints/rl/
+checkpoints/rl/*
+!checkpoints/rl/ppo_full_240_best.zip
+!checkpoints/rl/bc240_bc_warmstart.zip
+!checkpoints/rl/pbrs_bc_warmstart.zip

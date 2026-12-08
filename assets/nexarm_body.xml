@@ -1,0 +1,65 @@
+    <body name="base_link" pos="0 0 0">
+      <inertial pos="0.0038665 2.0154e-06 0.026241" mass="0.11262" fullinertia="0.00011436 9.1966e-05 0.00017896 -2.127e-09 2.2436e-06 3.0965e-09"/>
+      <geom type="mesh" mesh="base_link" material="arm_white" group="0"/>
+      <geom class="coll" type="cylinder" size="0.0557 0.0345" pos="0 0 0.0345"/>
+      <body name="link1" pos="0.00042383 0 0.071003">
+        <joint name="joint1" type="hinge" class="nexarm" axis="0 0 -1" range="-2.09 2.09"/>
+        <inertial pos="5.67162e-05 -1.86344e-05 0.00418728" mass="0.0920484" fullinertia="4.05599543e-05 3.90268861e-05 6.8031512e-05 1.65185189e-09 2.44704004e-08 1.63055586e-08"/>
+        <geom type="mesh" mesh="link1" material="arm_white" group="0"/>
+        <geom class="coll" type="cylinder" size="0.0475 0.0365" pos="-0.0004 0 0.013"/>
+        <body name="link2" pos="-0.00041844 0.03728 0.039446">
+          <joint name="joint2" type="hinge" class="nexarm" axis="0 1 0" range="-2.09 2.09"/>
+          <inertial pos="0.0010467 -0.0373061 0.11794" mass="0.0590642" fullinertia="0.00012636519 0.000122571 1.13949066e-05 -2.0485292e-11 6.46183559e-07 -2.23011605e-12"/>
+          <geom type="mesh" mesh="link2" material="arm_white" group="0"/>
+          <geom class="coll" type="capsule" size="0.021" fromto="0.012 -0.0373 0.005 0.012 -0.0373 0.225"/>
+          <body name="link3" pos="0.0348 -0.01893 0.22535">
+            <joint name="joint3" type="hinge" class="nexarm" axis="0 1 0" range="-2.09 2.09"/>
+            <inertial pos="0.0137516 -0.0196288 -0.0711816" mass="0.062816" fullinertia="1.41867478e-05 1.59862374e-05 5.78320846e-06 5.59159372e-09 1.67378687e-06 1.07176241e-09"/>
+            <geom type="mesh" mesh="link3" material="arm_white" group="0"/>
+            <geom class="coll" type="capsule" size="0.017" fromto="0.014 -0.0183 0.000 0.018 -0.0183 -0.142"/>
+            <body name="link4" pos="0.027316 0 -0.14239">
+              <joint name="joint4" type="hinge" class="nexarm" axis="0 1 0" range="-2.09 2.09"/>
+              <inertial pos="0.024201 -0.018501 -0.004772" mass="0.014717" fullinertia="4.033e-06 3.1677e-06 4.2652e-06 -4.9295e-09 1.8768e-07 -6.8295e-09"/>
+              <geom type="mesh" mesh="link4" material="arm_white" group="0"/>
+              <geom class="coll" type="box" size="0.026 0.020 0.021" pos="0.018 -0.0184 -0.0036"/>
+              <body name="camera_link" pos="0.064555 -0.019407 0.036497">
+                <inertial pos="-0.012569 0.00066394 -0.00080194" mass="0.011861" fullinertia="6.7349e-06 8.4701e-07 6.2448e-06 6.6894e-09 -5.2096e-09 3.4214e-10"/>
+                <geom type="mesh" mesh="camera_link" material="arm_dark" group="0"/>
+                <geom class="coll" type="box" size="0.011 0.038 0.017" pos="-0.011 0.0008 -0.007"/>
+              </body>
+              <body name="link5" pos="0.049832 -0.018351 -0.00031098">
+                <joint name="joint5" type="hinge" class="nexarm" axis="0.99998 0 -0.0060546" range="-2.09 2.09"/>
+                <inertial pos="-0.0019844 -1.03724e-08 1.19814e-05" mass="0.00101781" fullinertia="4.40367356e-08 2.35859027e-08 2.35874458e-08 -6.22255584e-14 -1.2382587e-10 6.53467725e-13"/>
+                <geom type="mesh" mesh="link5" material="arm_gray" group="0"/>
+                <geom class="coll" type="box" size="0.003 0.0095 0.0095" pos="-0.0027 0 0"/>
+                <body name="gripper_link" pos="0.035032 0 -0.00022027">
+                  <inertial pos="-0.0093418 -3.3424e-05 -0.00222342" mass="0.0200925" fullinertia="1.44654483e-05 2.40766161e-06 1.33196687e-05 -4.85748538e-09 3.08608213e-09 -6.91765741e-09"/>
+                  <geom type="mesh" mesh="gripper_link" material="arm_dark" group="0"/>
+                  <geom class="coll" type="box" size="0.023 0.051 0.020" pos="-0.0118 0 -0.0052"/>
+                  <site name="grasp_center" pos="0.031 0 0" size="0.002" rgba="0.1 0.8 1.0 0.0"/>
+                  <camera name="wrist" pos="0.045 -0.095 0.062" quat="0.951094234 0.300128736 0.0219959663 0.0697042111" fovy="60"/>
+                  <body name="gripper_base_link" pos="0.0023084 0 -1.4336e-05">
+                    <joint name="gripper_base_joint" type="hinge" class="nexarm" axis="0.99998 0 -0.0066507" range="-1.57 1.57"/>
+                    <inertial pos="-0.0019703 9.9566e-10 1.3103e-05" mass="0.0010359" fullinertia="4.7289e-08 2.5339e-08 2.534e-08 3.4822e-15 -1.4599e-10 2.281e-15"/>
+                    <geom type="mesh" mesh="gripper_base_link" material="arm_accent" group="0"/>
+                    <geom class="coll" type="box" size="0.003 0.010 0.010" pos="-0.0029 0 0"/>
+                  </body>
+                  <body name="right_jaw_link" pos="0.0081154 -0.038561 -0.013453">
+                    <joint name="right_jaw_joint" type="slide" class="jaw_joint" axis="0 1 0" range="-0.03 0.03"/>
+                    <inertial pos="0.011947 0.0031957 0.012657" mass="0.014194" fullinertia="1.4275e-06 1.5892e-06 1.3101e-06 -8.4648e-08 -1.4624e-08 1.6325e-09"/>
+                    <geom type="mesh" mesh="right_jaw_link" material="arm_gray" group="0"/>
+                    <geom name="right_jaw_pad" class="jaw_pad" type="box" size="0.015 0.005 0.0132" pos="0.0224 0.008161 0.013453"/>
+                  </body>
+                  <body name="left_jaw_link" pos="0.0091166 0.038561 -0.01346">
+                    <joint name="left_jaw_joint" type="slide" class="jaw_joint" axis="0 1 0" range="-0.03 0.03"/>
+                    <inertial pos="0.010954 -0.0031957 0.013987" mass="0.014194" fullinertia="1.4279e-06 1.5892e-06 1.3098e-06 8.4662e-08 1.3039e-08 5.0959e-10"/>
+                    <geom type="mesh" mesh="left_jaw_link" material="arm_gray" group="0"/>
+                    <geom name="left_jaw_pad" class="jaw_pad" type="box" size="0.015 0.005 0.0132" pos="0.0214 -0.008161 0.013460"/>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>

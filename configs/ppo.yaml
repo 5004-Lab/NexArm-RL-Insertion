@@ -1,0 +1,13 @@
+# PPO hyper-parameters for the NexArm pick-and-insert task.
+ppo:
+  learning_rate: 0.0003
+  gamma: 0.99
+  gae_lambda: 0.95
+  clip_range: 0.2
+  n_steps: 1024
+  batch_size: 64
+  n_epochs: 10
+  ent_coef: 0.005        # small entropy bonus keeps exploration alive
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  net_arch: [64, 64]     # small MLP -- CPU friendly
